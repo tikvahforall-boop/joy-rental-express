@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
     await requireRole("ADMIN");
     const vin = request.nextUrl.searchParams.get("vin");
 
-    if (!vin || vin.length !== 17) {
+    if (!vin || vin.length !== 17 || !/^[A-HJ-NPR-Z0-9]{17}$/i.test(vin)) {
       return errorResponse("A valid 17-character VIN is required", 400);
     }
 
